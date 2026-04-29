@@ -1,0 +1,453 @@
+/* ============================================================
+   AgroMate — Dashboard Styles
+   Premium dark glassmorphism theme with animated blobs
+   ============================================================ */
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color palette */
+  --bg: #0a0e17;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-h: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8ecf1;
+  --dim: #8892a4;
+  --accent: #4ade80;
+
+  /* Card accent colors */
+  --temp: #f97316;
+  --temp-g: rgba(249, 115, 22, 0.25);
+  --hum: #38bdf8;
+  --hum-g: rgba(56, 189, 248, 0.25);
+  --soil: #4ade80;
+  --soil-g: rgba(74, 222, 128, 0.25);
+  --pump: #a78bfa;
+  --pump-g: rgba(167, 139, 250, 0.25);
+
+  /* Gauge ring circumference: 2 * π * 52 */
+  --circ: 326.73;
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --r: 20px;
+  --rs: 12px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Animated Background Blobs ─── */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.35;
+  animation: blobFloat 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--soil);
+  top: -80px;
+  left: -100px;
+  animation-duration: 20s;
+}
+
+.blob-2 {
+  width: 350px;
+  height: 350px;
+  background: var(--hum);
+  bottom: -60px;
+  right: -80px;
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.blob-3 {
+  width: 280px;
+  height: 280px;
+  background: var(--pump);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -12s;
+  animation-duration: 25s;
+}
+
+@keyframes blobFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -40px) scale(1.08); }
+  66%  { transform: translate(-20px, 30px) scale(0.95); }
+  100% { transform: translate(10px, -20px) scale(1.03); }
+}
+
+/* ─── App Container ─── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── Header ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  margin-bottom: 28px;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px var(--soil-g));
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent), var(--hum));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.status-dot.online {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(74, 222, 128, 0.4); }
+  50%      { box-shadow: 0 0 16px rgba(74, 222, 128, 0.8); }
+}
+
+/* ─── Dashboard Grid ─── */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  flex: 1;
+}
+
+/* ─── Cards ─── */
+.card {
+  position: relative;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Per-card hover glows */
+.card--temp:hover { box-shadow: 0 8px 32px var(--temp-g); }
+.card--hum:hover  { box-shadow: 0 8px 32px var(--hum-g); }
+.card--soil:hover { box-shadow: 0 8px 32px var(--soil-g); }
+.card--pump:hover { box-shadow: 0 8px 32px var(--pump-g); }
+
+.card--temp:hover::before { background: radial-gradient(circle at top left, var(--temp-g), transparent 60%); opacity: 1; }
+.card--hum:hover::before  { background: radial-gradient(circle at top left, var(--hum-g), transparent 60%); opacity: 1; }
+.card--soil:hover::before { background: radial-gradient(circle at top left, var(--soil-g), transparent 60%); opacity: 1; }
+.card--pump:hover::before { background: radial-gradient(circle at top left, var(--pump-g), transparent 60%); opacity: 1; }
+
+/* Card icon */
+.card__icon-wrap {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rs);
+  background: var(--surface-h);
+}
+
+.card__icon-wrap svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card--temp .card__icon-wrap { color: var(--temp); }
+.card--hum  .card__icon-wrap { color: var(--hum); }
+.card--soil .card__icon-wrap { color: var(--soil); }
+.card--pump .card__icon-wrap { color: var(--pump); }
+
+/* Card data */
+.card__data {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card__label {
+  width: 100%;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+
+.card__value {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.card--temp .card__value { color: var(--temp); }
+.card--hum  .card__value { color: var(--hum); }
+.card--soil .card__value { color: var(--soil); }
+.card--pump .card__value { color: var(--pump); }
+
+.card__unit {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dim);
+}
+
+/* ─── Gauge Ring ─── */
+.card__gauge {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  align-self: center;
+}
+
+.gauge-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge-ring__bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.gauge-ring__fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: var(--circ);
+  stroke-dashoffset: var(--circ);
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-ring__fill--temp { stroke: var(--temp); filter: drop-shadow(0 0 6px var(--temp-g)); }
+.gauge-ring__fill--hum  { stroke: var(--hum);  filter: drop-shadow(0 0 6px var(--hum-g)); }
+.gauge-ring__fill--soil { stroke: var(--soil); filter: drop-shadow(0 0 6px var(--soil-g)); }
+
+.gauge-ring__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dim);
+}
+
+/* ─── Pump Card ─── */
+.pump-status {
+  font-size: 1.6rem !important;
+}
+
+.pump-status.is-on {
+  color: var(--accent) !important;
+  text-shadow: 0 0 12px var(--soil-g);
+}
+
+.card__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--rs);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--on {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+}
+
+.btn--on:hover {
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.5);
+}
+
+.btn--off {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+}
+
+.btn--off:hover {
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.5);
+}
+
+/* ─── Footer ─── */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+.footer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.footer__sep {
+  opacity: 0.3;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .card__value {
+    font-size: 2rem;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .app {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* ─── Data Flash Animation ─── */
+@keyframes dataFlash {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.flash {
+  animation: dataFlash 0.3s ease;
+}

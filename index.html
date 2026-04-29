@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgroMate — Real-time IoT auto-watering dashboard for ESP32-based plant monitoring." />
+  <title>AgroMate — Smart Garden Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ─── Background Animated Blobs ─── -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app">
+    <!-- ─── Header ─── -->
+    <header class="header">
+      <div class="header__brand">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4-4 8-7.5 8-12A8 8 0 0 0 4 10c0 4.5 4 8 8 12z"/><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+        <h1>AgroMate</h1>
+      </div>
+      <div class="header__status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Connecting…</span>
+      </div>
+    </header>
+
+    <!-- ─── Sensor Cards ─── -->
+    <main class="dashboard">
+      <!-- Temperature Card -->
+      <div class="card card--temp" id="cardTemp">
+        <div class="card__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+          </svg>
+        </div>
+        <div class="card__data">
+          <span class="card__label">Temperature</span>
+          <span class="card__value" id="tempValue">--</span>
+          <span class="card__unit">°C</span>
+        </div>
+        <div class="card__gauge">
+          <svg viewBox="0 0 120 120" class="gauge-ring">
+            <circle class="gauge-ring__bg" cx="60" cy="60" r="52"/>
+            <circle class="gauge-ring__fill gauge-ring__fill--temp" id="tempGauge" cx="60" cy="60" r="52"/>
+          </svg>
+          <span class="gauge-ring__pct" id="tempPct">--%</span>
+        </div>
+      </div>
+
+      <!-- Humidity Card -->
+      <div class="card card--hum" id="cardHum">
+        <div class="card__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <div class="card__data">
+          <span class="card__label">Air Humidity</span>
+          <span class="card__value" id="humValue">--</span>
+          <span class="card__unit">%</span>
+        </div>
+        <div class="card__gauge">
+          <svg viewBox="0 0 120 120" class="gauge-ring">
+            <circle class="gauge-ring__bg" cx="60" cy="60" r="52"/>
+            <circle class="gauge-ring__fill gauge-ring__fill--hum" id="humGauge" cx="60" cy="60" r="52"/>
+          </svg>
+          <span class="gauge-ring__pct" id="humPct">--%</span>
+        </div>
+      </div>
+
+      <!-- Soil Moisture Card -->
+      <div class="card card--soil" id="cardSoil">
+        <div class="card__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 22h20"/>
+            <path d="M7 10h2v8H7z"/>
+            <path d="M11 6h2v12h-2z"/>
+            <path d="M15 12h2v6h-2z"/>
+          </svg>
+        </div>
+        <div class="card__data">
+          <span class="card__label">Soil Moisture</span>
+          <span class="card__value" id="soilValue">--</span>
+          <span class="card__unit">%</span>
+        </div>
+        <div class="card__gauge">
+          <svg viewBox="0 0 120 120" class="gauge-ring">
+            <circle class="gauge-ring__bg" cx="60" cy="60" r="52"/>
+            <circle class="gauge-ring__fill gauge-ring__fill--soil" id="soilGauge" cx="60" cy="60" r="52"/>
+          </svg>
+          <span class="gauge-ring__pct" id="soilPct">--%</span>
+        </div>
+      </div>
+
+      <!-- Pump Control Card -->
+      <div class="card card--pump" id="cardPump">
+        <div class="card__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 12h12M6 12l4 4m-4-4l4-4M18 12l-4 4m4-4l-4-4"/>
+            <rect x="2" y="6" width="4" height="12" rx="1"/>
+            <rect x="18" y="6" width="4" height="12" rx="1"/>
+          </svg>
+        </div>
+        <div class="card__data">
+          <span class="card__label">Water Pump</span>
+          <span class="card__value pump-status" id="pumpStatusText">--</span>
+        </div>
+        <div class="card__actions">
+          <button class="btn btn--on" id="btnPumpOn" title="Turn pump ON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+            ON
+          </button>
+          <button class="btn btn--off" id="btnPumpOff" title="Turn pump OFF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="12" height="16" rx="2"/></svg>
+            OFF
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ─── Uptime Footer ─── -->
+    <footer class="footer">
+      <span>Uptime: <strong id="uptimeText">--</strong></span>
+      <span class="footer__sep">·</span>
+      <span>Raw ADC: <strong id="soilRawText">--</strong></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
