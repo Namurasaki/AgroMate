@@ -33,47 +33,6 @@
 
     <!-- ─── Sensor Cards ─── -->
     <main class="dashboard">
-      <!-- Temperature Card -->
-      <div class="card card--temp" id="cardTemp">
-        <div class="card__icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-          </svg>
-        </div>
-        <div class="card__data">
-          <span class="card__label">Temperature</span>
-          <span class="card__value" id="tempValue">--</span>
-          <span class="card__unit">°C</span>
-        </div>
-        <div class="card__gauge">
-          <svg viewBox="0 0 120 120" class="gauge-ring">
-            <circle class="gauge-ring__bg" cx="60" cy="60" r="52"/>
-            <circle class="gauge-ring__fill gauge-ring__fill--temp" id="tempGauge" cx="60" cy="60" r="52"/>
-          </svg>
-          <span class="gauge-ring__pct" id="tempPct">--%</span>
-        </div>
-      </div>
-
-      <!-- Humidity Card -->
-      <div class="card card--hum" id="cardHum">
-        <div class="card__icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-          </svg>
-        </div>
-        <div class="card__data">
-          <span class="card__label">Air Humidity</span>
-          <span class="card__value" id="humValue">--</span>
-          <span class="card__unit">%</span>
-        </div>
-        <div class="card__gauge">
-          <svg viewBox="0 0 120 120" class="gauge-ring">
-            <circle class="gauge-ring__bg" cx="60" cy="60" r="52"/>
-            <circle class="gauge-ring__fill gauge-ring__fill--hum" id="humGauge" cx="60" cy="60" r="52"/>
-          </svg>
-          <span class="gauge-ring__pct" id="humPct">--%</span>
-        </div>
-      </div>
 
       <!-- Soil Moisture Card -->
       <div class="card card--soil" id="cardSoil">

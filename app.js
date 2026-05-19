@@ -10,14 +10,8 @@
   const $ = (s) => document.getElementById(s);
   const statusDot   = $('statusDot');
   const statusText  = $('statusText');
-  const tempValue   = $('tempValue');
-  const humValue    = $('humValue');
   const soilValue   = $('soilValue');
-  const tempGauge   = $('tempGauge');
-  const humGauge    = $('humGauge');
   const soilGauge   = $('soilGauge');
-  const tempPct     = $('tempPct');
-  const humPct      = $('humPct');
   const soilPct     = $('soilPct');
   const pumpStatus  = $('pumpStatusText');
   const btnOn       = $('btnPumpOn');
@@ -123,22 +117,6 @@
   }
 
   function updateUI(d) {
-    // Temperature (range 0–50 °C)
-    if (d.temperature !== undefined) {
-      var t = parseFloat(d.temperature);
-      tempValue.textContent = t.toFixed(1);
-      setGauge(tempGauge, tempPct, t, 50);
-      flash(tempValue);
-    }
-
-    // Humidity (range 0–100 %)
-    if (d.humidity !== undefined) {
-      var h = parseFloat(d.humidity);
-      humValue.textContent = h.toFixed(1);
-      setGauge(humGauge, humPct, h, 100);
-      flash(humValue);
-    }
-
     // Soil Moisture (range 0–100 %)
     if (d.soilMoisture !== undefined) {
       var sm = parseFloat(d.soilMoisture);

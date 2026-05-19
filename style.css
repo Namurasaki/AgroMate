@@ -21,10 +21,6 @@
   --accent: #4ade80;
 
   /* Card accent colors */
-  --temp: #f97316;
-  --temp-g: rgba(249, 115, 22, 0.25);
-  --hum: #38bdf8;
-  --hum-g: rgba(56, 189, 248, 0.25);
   --soil: #4ade80;
   --soil-g: rgba(74, 222, 128, 0.25);
   --pump: #a78bfa;
@@ -222,13 +218,9 @@ body {
 }
 
 /* Per-card hover glows */
-.card--temp:hover { box-shadow: 0 8px 32px var(--temp-g); }
-.card--hum:hover  { box-shadow: 0 8px 32px var(--hum-g); }
 .card--soil:hover { box-shadow: 0 8px 32px var(--soil-g); }
 .card--pump:hover { box-shadow: 0 8px 32px var(--pump-g); }
 
-.card--temp:hover::before { background: radial-gradient(circle at top left, var(--temp-g), transparent 60%); opacity: 1; }
-.card--hum:hover::before  { background: radial-gradient(circle at top left, var(--hum-g), transparent 60%); opacity: 1; }
 .card--soil:hover::before { background: radial-gradient(circle at top left, var(--soil-g), transparent 60%); opacity: 1; }
 .card--pump:hover::before { background: radial-gradient(circle at top left, var(--pump-g), transparent 60%); opacity: 1; }
 
@@ -248,8 +240,6 @@ body {
   height: 24px;
 }
 
-.card--temp .card__icon-wrap { color: var(--temp); }
-.card--hum  .card__icon-wrap { color: var(--hum); }
 .card--soil .card__icon-wrap { color: var(--soil); }
 .card--pump .card__icon-wrap { color: var(--pump); }
 
@@ -278,8 +268,6 @@ body {
   transition: color 0.3s;
 }
 
-.card--temp .card__value { color: var(--temp); }
-.card--hum  .card__value { color: var(--hum); }
 .card--soil .card__value { color: var(--soil); }
 .card--pump .card__value { color: var(--pump); }
 
@@ -318,8 +306,6 @@ body {
   transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.gauge-ring__fill--temp { stroke: var(--temp); filter: drop-shadow(0 0 6px var(--temp-g)); }
-.gauge-ring__fill--hum  { stroke: var(--hum);  filter: drop-shadow(0 0 6px var(--hum-g)); }
 .gauge-ring__fill--soil { stroke: var(--soil); filter: drop-shadow(0 0 6px var(--soil-g)); }
 
 .gauge-ring__pct {
